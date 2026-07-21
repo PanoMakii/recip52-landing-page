@@ -1,0 +1,21 @@
+.hero-placeholder{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#FFF4E8,#FFE8D0);
+
+}
+
+.hero-placeholder h1{
+
+    font-size:4rem;
+
+    color:#222;
+
+}
