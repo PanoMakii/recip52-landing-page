@@ -13,6 +13,8 @@ import {
     Wifi,
     Battery,
     Heart,
+    SunMedium,
+    Apple,
 } from "lucide-react";
 
 function Hero() {
@@ -32,7 +34,7 @@ function Hero() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{
                         duration: 0.8,
-                        delay: 0.2
+                        delay: 0.2,
                     }}
                 >
                     <span className="hero-badge">
@@ -41,43 +43,27 @@ function Hero() {
                     </span>
 
                     <h1>
-
                         Your Health,
-
                         <br />
-
                         <motion.span
+                            initial={{
+                                opacity: 0,
 
-initial={{
+                                y: 15,
+                            }}
+                            animate={{
+                                opacity: 1,
 
-opacity:0,
+                                y: 0,
+                            }}
+                            transition={{
+                                delay: 0.8,
 
-y:15
-
-}}
-
-animate={{
-
-opacity:1,
-
-y:0
-
-}}
-
-transition={{
-
-delay:.8,
-
-duration:.5
-
-}}
-
->
-
-Your Way.
-
-</motion.span>
-
+                                duration: 0.5,
+                            }}
+                        >
+                            Your Way.
+                        </motion.span>
                     </h1>
 
                     <p>
@@ -133,18 +119,18 @@ Your Way.
                     initial={{
                         opacity: 0,
                         x: 80,
-                        rotate: -8
+                        rotate: -8,
                     }}
                     animate={{
                         opacity: 1,
                         x: 0,
-                        rotate: 0
+                        rotate: 0,
                     }}
                     transition={{
                         duration: 0.9,
                         delay: 0.35,
                         type: "spring",
-                        stiffness: 80
+                        stiffness: 80,
                     }}
                 >
                     <FloatingIngredients />
@@ -163,9 +149,12 @@ Your Way.
 
                         <div className="phone-content">
                             <div className="welcome">
-                                <span className="welcome-label">Welcome back,</span>
+                                <div className="greeting">
+                                    <h4>Good Morning</h4>
+                                    <SunMedium size={18} />
+                                </div>
 
-                                <h3 className="welcome-name">Malik 👋</h3>
+                                <h3 className="welcome-name">Malik</h3>
                             </div>
 
                             <div className="goal-card">
@@ -193,7 +182,11 @@ Your Way.
 
                             <div className="meal-card">
                                 <div className="meal-info">
-                                    <div className="meal-image">🥗</div>
+                                    <div className="meal-icon">
+
+                                        <Apple size={22} />
+
+                                    </div>
 
                                     <div>
                                         <h5>Avocado Bowl</h5>

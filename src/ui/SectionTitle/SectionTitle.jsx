@@ -1,17 +1,32 @@
 import "./SectionTitle.css";
 
-function SectionTitle({ subtitle, title, description }) {
-  return (
-    <div className="section-title">
+function SectionTitle({
+    badge,
+    title,
+    subtitle,
+    align = "center",
+}) {
+    return (
+        <div className={`section-title ${align}`}>
+            {badge && (
+                <span className="section-badge">
+                    {badge}
+                </span>
+            )}
 
-      <span>{subtitle}</span>
+            {title && (
+                <h2>
+                    {title}
+                </h2>
+            )}
 
-      <h2>{title}</h2>
-
-      <p>{description}</p>
-
-    </div>
-  );
+            {subtitle && (
+                <p>
+                    {subtitle}
+                </p>
+            )}
+        </div>
+    );
 }
 
 export default SectionTitle;

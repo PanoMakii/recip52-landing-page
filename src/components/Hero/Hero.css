@@ -392,7 +392,7 @@ overflow:hidden;
 
     border: 8px solid #1B1B1B;
 
-    background: #e3dede;
+    background: #fafafa;
 
     border: 8px solid #1B1B1B;
 
@@ -609,6 +609,22 @@ gap:12px;
     color: #222;
 }
 
+.greeting{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:.5rem;
+
+}
+
+.greeting svg{
+
+    color:#F4C430;
+
+}
+
 .username {
 
     color: #777;
@@ -802,6 +818,26 @@ font-size:1.55rem;
 .meal-info span {
 
     font-size: 2rem;
+
+}
+
+.meal-icon{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:14px;
+
+    background:#F5FAF2;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#4F7942;
 
 }
 

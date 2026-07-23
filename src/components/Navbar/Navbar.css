@@ -29,8 +29,10 @@
 
     transition: .35s ease;
 }
+
+
 .logo img{
-    height: 46px;
+    height: 50px;
     display: block;
 }
 .nav-links{
