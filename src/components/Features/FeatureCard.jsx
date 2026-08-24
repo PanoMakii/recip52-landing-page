@@ -6,9 +6,11 @@ const cardVariants = {
         opacity: 0,
         y: 50,
     },
+
     visible: {
         opacity: 1,
         y: 0,
+
         transition: {
             duration: 0.55,
             ease: "easeOut",
@@ -27,7 +29,11 @@ function FeatureCard({
             className="feature-card"
             variants={cardVariants}
             initial="hidden"
-            animate="visible"
+            whileInView="visible"
+            viewport={{
+                once: true,
+                amount: 0.2,
+            }}
         >
             <div className="feature-icon">
                 <Icon size={30} />
@@ -37,12 +43,16 @@ function FeatureCard({
 
             <p>{description}</p>
 
-            <button className="feature-link">
-                {cta}
+            <button
+                type="button"
+                className="feature-link"
+            >
+                <span>{cta}</span>
+
                 <ArrowRight size={18} />
             </button>
         </motion.article>
     );
 }
 
-export default FeatureCard;
+export default FeatureCard; 

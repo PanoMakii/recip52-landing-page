@@ -1,6 +1,8 @@
 import "./Hero.css";
 import FloatingIngredients from "./FloatingIngredients";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+// import LiquidGlass from "../LiquidGlass/LiquidGlass";
 
 import {
     Star,
@@ -18,14 +20,35 @@ import {
 } from "lucide-react";
 
 function Hero() {
+    // const text = "Your Health,\nYour Way.";
+const [displayText, setDisplayText] = useState("");
+
+useEffect(() => {
+    let index = 0;
+    const text = "Your Health,\nYour Way.";
+    const speed = 3000 / text.length;
+
+    const timer = setInterval(() => {
+        index++;
+
+        setDisplayText(text.slice(0, index));
+
+        if (index >= text.length) {
+            clearInterval(timer);
+        }
+    }, speed);
+
+    return () => clearInterval(timer);
+}, []);
     return (
-        <motion.section
-            className="hero"
-            id="home"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-        >
+  <motion.section
+    className="hero"
+    id="home"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 0.6 }}
+    viewport={{ once: true }}
+>
             <div className="hero-container">
                 {/* LEFT */}
                 <motion.div
@@ -42,29 +65,14 @@ function Hero() {
                         Trusted by 100K+ Healthy Food Lovers
                     </span>
 
-                    <h1>
-                        Your Health,
-                        <br />
-                        <motion.span
-                            initial={{
-                                opacity: 0,
-
-                                y: 15,
-                            }}
-                            animate={{
-                                opacity: 1,
-
-                                y: 0,
-                            }}
-                            transition={{
-                                delay: 0.8,
-
-                                duration: 0.5,
-                            }}
-                        >
-                            Your Way.
-                        </motion.span>
-                    </h1>
+<h1>
+    {displayText.split("\n").map((line, index) => (
+        <span key={index}>
+            {line}
+            {index === 0 && <br />}
+        </span>
+    ))}
+</h1>
 
                     <p>
                         Track meals, discover healthy recipes, monitor nutrients and achieve
@@ -85,7 +93,7 @@ function Hero() {
                             <Star size={18} fill="#F4C430" color="#F4C430" />
 
                             <div>
-                                <h4>4.9★</h4>
+                                <p className="stat-value">4.9★</p>
 
                                 <span>App Rating</span>
                             </div>
@@ -95,7 +103,7 @@ function Hero() {
                             <Flame size={18} />
 
                             <div>
-                                <h4>1M+</h4>
+                                <p className="stat-value">1M+</p>
 
                                 <span>Meals Logged</span>
                             </div>
@@ -105,7 +113,7 @@ function Hero() {
                             <Heart size={18} />
 
                             <div>
-                                <h4>150K+</h4>
+                                <p className="stat-value">150K+</p>
 
                                 <span>Happy Users</span>
                             </div>
@@ -150,11 +158,11 @@ function Hero() {
                         <div className="phone-content">
                             <div className="welcome">
                                 <div className="greeting">
-                                    <h4>Good Morning</h4>
+                                    <p className="greeting-text">Good Morning</p>
                                     <SunMedium size={18} />
                                 </div>
 
-                                <h3 className="welcome-name">Malik</h3>
+                                <p className="welcome-name">Malik</p>
                             </div>
 
                             <div className="goal-card">
@@ -168,10 +176,10 @@ function Hero() {
                                     <span className="goal-percent">84%</span>
                                 </div>
 
-                                <h2>
+                                <p className="goal-value">
                                     1845
                                     <span>/2200 kcal</span>
-                                </h2>
+                                </p>
 
                                 <div className="progress">
                                     <div className="progress-fill"></div>
@@ -189,7 +197,7 @@ function Hero() {
                                     </div>
 
                                     <div>
-                                        <h5>Avocado Bowl</h5>
+                                        <p className="meal-name">Avocado Bowl</p>
 
                                         <p className="meal-calories">
                                             <span>High Protein • </span> <i>520 kcal</i>
