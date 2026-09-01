@@ -1,0 +1,98 @@
+.liquid-glass {
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    border-radius: var(--radius-md);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    box-shadow:
+        inset 2px 2px 0 -2px rgba(255, 255, 255, 0.7),
+        inset 0 0 3px 1px rgba(255, 255, 255, 0.45),
+        0 10px 30px rgba(0, 0, 0, 0.08);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+}
+
+
+/* ==========================
+   REFRACTION
+========================== */
+
+.liquid-glass__effect {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    filter: url(#liquid-glass);
+
+    -webkit-filter: url(#liquid-glass);
+}
+
+
+/* ==========================
+   CONTENT
+========================== */
+
+.liquid-glass__content {
+    position: relative;
+
+    z-index: 2;
+
+    display: block;
+}
+
+
+/* ==========================
+   HOVER
+========================== */
+
+.liquid-glass:hover {
+    transform: translateY(-4px);
+
+    background: rgba(255, 255, 255, 0.14);
+
+    border-color: rgba(255, 255, 255, 0.42);
+
+    box-shadow:
+        inset 2px 2px 0 -2px rgba(255, 255, 255, 0.85),
+        inset 0 0 4px 1px rgba(255, 255, 255, 0.55),
+        0 18px 40px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ==========================
+   REDUCED MOTION
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .liquid-glass {
+        transition: none;
+    }
+
+    .liquid-glass:hover {
+        transform: none;
+    }
+
+}

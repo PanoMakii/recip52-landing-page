@@ -1,6 +1,6 @@
 .features {
     padding: 6rem 8%;
-    background: #FFFDF8;
+    background: transparent;
 }
 
 
@@ -18,11 +18,20 @@
 }
 
 .feature-card {
-    background: linear-gradient(180deg,
+    /* background: linear-gradient(180deg,
             #FFFFFF 0%,
             #FAFFF8 100%);
 
-    border: 1px solid rgba(46, 125, 50, .08);
+    border: 1px solid rgba(46, 125, 50, .08); */
+        background: rgba(255,255,255,.15);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    transition: .35s ease;
 
     border-radius: 28px;
 
@@ -80,9 +89,8 @@
 .feature-card:hover {
 
     transform:
-        translateY(-10px);
-
-    scale(1.02);
+        translateY(-10px),
+        scale(1.02);
 
     border-color: rgba(76, 175, 80, .25);
 
@@ -227,3 +235,105 @@ animation:floatCard 6s ease-in-out infinite 2s;
 
 }
 
+/* ===========================================================
+   RESPONSIVE
+   3 columns -> 2 -> 1 as the viewport narrows. The floating
+   animation stays on cards 2 & 5 at the 2-column tablet size
+   (they still land in a reasonable top/bottom spread there) but
+   switches to card 1 only once it's a single column, since 2 & 5
+   floating independently down a single stack reads as arbitrary
+   rather than a deliberate rhythm.
+   =========================================================== */
+
+@media (max-width: 900px) {
+
+    .features{
+
+        padding:5rem 6%;
+
+    }
+
+    .features-grid{
+
+        grid-template-columns:repeat(2, 1fr);
+
+        gap:1.5rem;
+
+        margin-top:3rem;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .features{
+
+        padding:4rem 6%;
+
+    }
+
+    .features-grid{
+
+        grid-template-columns:1fr;
+
+        gap:1.25rem;
+
+        margin-top:2.5rem;
+
+    }
+
+    .feature-card{
+
+        padding:1.5rem;
+
+    }
+
+    .feature-icon{
+
+        width:52px;
+
+        height:52px;
+
+        border-radius:14px;
+
+        margin-bottom:1.1rem;
+
+    }
+
+    .feature-icon svg{
+
+        width:24px;
+
+        height:24px;
+
+    }
+
+    .feature-card h3{
+
+        font-size:1.15rem;
+
+    }
+
+    .feature-card p{
+
+        font-size:.92rem;
+
+        line-height:1.7;
+
+    }
+
+    .feature-card:nth-child(2),
+    .feature-card:nth-child(5){
+
+        animation:none;
+
+    }
+
+    .feature-card:nth-child(1){
+
+        animation:floatCard 6s ease-in-out infinite;
+
+    }
+
+}
